@@ -1,7 +1,7 @@
 ---
 name: paper-analysis
 description: Analyze and reproduce a physics paper for a numerical/analytical interview task. Use this when asked to read a paper, fill the analysis template, reconstruct derivations, plan simulations, reproduce figures, or prepare a presentation for quantum optics, cavity QED, open-system, AMO, or numerical physics papers.
-argument-hint: [paper path or description of the task]
+argument-hint: "paper path or description of the task"
 user-invocable: true
 ---
 
