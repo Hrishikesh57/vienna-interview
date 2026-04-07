@@ -1,54 +1,58 @@
 ---
+---
 name: paper-analysis
-description: Analyze and reproduce a physics paper for a numerical/analytical interview task. Use this when asked to read a paper, fill the analysis template, reconstruct derivations, plan simulations, reproduce figures, or prepare a presentation for quantum optics, cavity QED, open-system, AMO, or numerical physics papers.
-argument-hint: "paper path or description of the task"
+description: Analyze and reproduce the paper "Prospects for a mHz-linewidth laser" by extracting the model, deriving the cumulant equations, solving the steady state, reproducing the power and linewidth figures, and preparing interview-level explanations.
+argument-hint: [specific task, equation, figure, or file]
 user-invocable: true
 ---
 
-# Paper Analysis Skill
+# Paper Analysis Skill — mHz-Linewidth Laser Paper
 
-Use this skill for research-paper reproduction tasks in physics.
+Use this skill for all work related to the current paper:
 
-This workspace is organized around a one-week interview workflow:
-- understand the paper,
-- extract the model,
-- reconstruct key derivations,
-- identify the numerical problem,
-- implement a minimal reproducible solver,
-- reproduce figures,
-- prepare a presentation-quality explanation.
+**Prospects for a mHz-linewidth laser**
 
-Relevant files:
-- [analysis template](../../../paper/analysis_template.md)
-- [detailed notes](../../../paper/notes.md)
+This is not a generic literature-summary task. This is a physics reproduction task.
 
-## Main Goal
-
-Whenever this skill is used, help the user move from paper reading to analytical understanding to numerical reproduction with as little wasted motion as possible.
-
-Do not start with generic summaries.
-Extract the structure needed to reproduce the work.
+The purpose of this skill is to help move efficiently from:
+- reading,
+- to analytical reconstruction,
+- to numerical reproduction,
+- to interview-ready explanation.
 
 ---
 
-## Step 1: Build a Reproduction Map
+## Main Targets of the Paper
 
-First identify:
+The key scientific question is:
 
-1. What physical system is studied?
-2. What is the paper trying to prove, compute, or show?
-3. What are the dynamical variables and observables?
-4. What approximations are essential?
-5. Which equations are foundational?
-6. Which equations must be derived by hand?
-7. Which results require numerics?
-8. Which figures are critical to reproduce first?
+How can an ensemble of ultracold alkaline-earth atoms collectively emit into a cavity mode in the extreme bad-cavity regime to produce technologically useful output power with an ultra-narrow linewidth, potentially even below the bare clock-transition linewidth?
 
-If the paper is long, prioritize the minimal subset needed to reproduce the core result.
+The practical reproduction targets are:
+
+1. understand the model,
+2. derive the steady-state cumulant equations and approximations,
+3. reproduce the collective-emission thresholds,
+4. reproduce the emitted power landscape,
+5. reproduce the linewidth landscape,
+6. understand why the linewidth can reach the mHz scale.
 
 ---
 
-## Step 2: Fill the Template
+## Files to Use
+
+- `paper/analysis_template.md`
+- `paper/notes.md`
+- `notebooks/exploration.ipynb`
+- `src/model.py`
+- `src/solver.py`
+- `src/plotting.py`
+- `tests/test_model.py`
+- `tests/test_solver.py`
+
+---
+
+## Step 1: Fill the Analysis Template
 
 Populate `paper/analysis_template.md` using exactly these headings:
 
@@ -61,181 +65,218 @@ Populate `paper/analysis_template.md` using exactly these headings:
 ## Figures to Reproduce
 ## Open Questions
 
-Guidelines for each section:
+For this paper, interpret the headings as follows:
 
 ### Physical System
-State:
-- degrees of freedom,
-- basis / Hilbert space,
-- couplings,
-- drives,
-- dissipation,
-- geometry / dimensionality if relevant.
+Describe:
+- N identical two-level atoms,
+- the 3P0–1S0 clock transition,
+- the single cavity mode,
+- identical in-phase coupling,
+- spontaneous decay,
+- dephasing via T2,
+- effective repumping rate w,
+- bad-cavity hierarchy.
 
 ### Goal of the Paper
-State the central scientific result.
-Also state the concrete reproduction goal:
-- derive equation X,
-- simulate observable Y,
-- reproduce figure Z.
+State both:
+- the scientific goal,
+- the practical reproduction goal.
+
+The reproduction goal should explicitly mention:
+- Eqs. (2)–(5),
+- Eq. (6),
+- Fig. 2,
+- Fig. 3.
 
 ### Assumptions
-List all approximations explicitly.
-Separate:
-- stated assumptions,
-- inferred assumptions.
+Separate carefully:
+- explicit assumptions in the paper,
+- approximations introduced during derivations,
+- approximations introduced for linewidth analysis.
+
+Always include:
+- Born-Markov master equation,
+- identical atom-cavity coupling,
+- symmetry under particle exchange,
+- second-order cumulant truncation,
+- neglected third-order cumulants,
+- steady-state assumption,
+- resonant case `delta = 0` for main steady-state results,
+- factorization used in the quantum regression treatment.
 
 ### Key Equations
-List only the equations that drive the whole paper.
-For each one, note:
-- what it means physically,
-- whether it is analytical or numerical input,
-- whether it needs derivation,
-- whether it defines a solver target.
+Prioritize:
+- Hamiltonian Eq. (1),
+- master equation,
+- cumulant equations Eqs. (2)–(5),
+- central equation Eq. (6),
+- upper threshold Eq. (7),
+- maximum power Eq. (8),
+- linewidth equations Eq. (9).
+
+For each equation, state:
+- physical meaning,
+- role in the paper,
+- whether it must be derived,
+- whether it is directly implemented numerically.
 
 ### Analytical Tasks
-List what must be derived manually, for example:
-- rotating-frame transformations,
-- master equation derivation,
-- adiabatic elimination,
-- linearization,
-- steady-state conditions,
-- eigenvalue equations,
-- scaling arguments,
-- perturbative limits.
+This section should focus on:
+- deriving the cumulant equations from the master equation,
+- understanding why first-order field and dipole means vanish,
+- reconstructing how Eq. (6) follows from steady-state approximations,
+- understanding the threshold condition,
+- deriving or checking the estimate `w_max = N C gamma`,
+- deriving or checking the power scaling,
+- understanding the linewidth estimate `Delta nu ~ C gamma`.
 
 ### Numerical Tasks
-List what must be coded, for example:
-- matrix construction,
-- ODE integration,
-- master-equation evolution,
-- steady-state solving,
-- diagonalization,
-- parameter sweeps,
-- Monte Carlo trajectories,
-- truncation convergence checks.
+This section should focus on:
+- implementing the steady-state algebraic system,
+- solving for inversion, atom-field coherence, spin-spin correlation, and photon number,
+- scanning over `w` and `N`,
+- reproducing power landscapes,
+- reproducing linewidth landscapes,
+- testing the analytic asymptotic formulas.
 
 ### Figures to Reproduce
-For each figure, identify:
-- observable,
-- axis variables,
-- parameter regime,
-- whether analytical or numerical,
-- difficulty,
-- priority order.
+Prioritize in this order:
+
+1. Fig. 2 power vs pump rate and atom number
+2. Fig. 3 linewidth vs pump rate and atom number
+3. one-dimensional cuts at fixed N
+4. optional later extensions
 
 ### Open Questions
-Track all unresolved issues here.
-This section is important.
-Do not hide uncertainty.
+Use this section actively.
+Track:
+- any ambiguity in cumulant notation,
+- any hidden factor-of-2 issue,
+- any uncertainty in linewidth extraction,
+- whether to solve exact algebraic equations or paper-inspired approximations first,
+- how best to parameterize the plotting grids.
 
 ---
 
-## Step 3: Reconstruct Missing Derivations
+## Step 2: Build a Notation Map
 
-When the paper skips steps:
+In `paper/notes.md`, create a mapping from paper notation to code notation.
 
-1. State the starting equation.
-2. State the transformation or approximation applied.
-3. Show intermediate algebra.
-4. State the final reduced equation.
-5. Note any sign, factor, or convention ambiguities.
+At minimum include:
 
-Always distinguish:
-- exact statement from paper,
-- your derivation,
-- tentative inference.
+- `omega_a`
+- `omega_c`
+- `delta`
+- `Omega`
+- `gamma`
+- `kappa`
+- `T2`
+- `w`
+- `C`
+- `N`
+- `sz = <sigma_z>`
+- `a_sigma = <a^\dagger sigma_->`
+- `ss = <sigma_1^+ sigma_2^->`
+- `n_ph = <a^\dagger a>`
 
-For quantum optics / open-system papers, pay special attention to:
-- rotating frames,
-- operator conventions,
-- detuning signs,
-- factor-of-2 issues,
-- decay-rate definitions,
-- collapse-operator normalization.
-
----
-
-## Step 4: Convert Physics into a Numerical Plan
-
-Before writing code, create a clear mapping:
-
-- paper symbol -> code variable,
-- equation -> function or solver target,
-- parameter table -> configuration object,
-- observable -> plotting routine,
-- figure -> script or notebook entry point.
-
-Prefer a minimal reproducible implementation.
-
-Numerical checklist:
-- define state representation,
-- define truncation,
-- define solver,
-- define tolerances,
-- define convergence tests,
-- define benchmark output.
+Keep notation consistent across notes and code.
 
 ---
 
-## Step 5: Use the Repository Properly
+## Step 3: Derivation Priorities
 
-Use the repository structure intentionally:
+When asked to derive things, prioritize:
 
-- `paper/analysis_template.md` for concise paper understanding,
-- `paper/notes.md` for detailed derivations and notation mapping,
-- `notebooks/` for quick experiments,
-- `src/` for reusable code,
-- `tests/` for validation.
+### Priority A
+Derive or reconstruct:
+- master equation structure,
+- Eqs. (2)–(5),
+- why symmetry reduces the number of variables.
 
-Avoid putting final logic only in notebooks.
+### Priority B
+Derive:
+- steady-state approximations leading to Eq. (6),
+- threshold condition,
+- upper pump threshold,
+- optimal pump and maximum power.
 
----
+### Priority C
+Derive:
+- linewidth equations from two-time correlations,
+- approximations leading to `Delta nu ~ C gamma`.
 
-## Step 6: Figure-Reproduction Strategy
-
-When multiple figures exist, prioritize:
-
-1. the main result figure,
-2. the simplest benchmark figure,
-3. one figure that validates the implementation,
-4. only then harder supplementary figures.
-
-For every failed reproduction, diagnose systematically:
-- wrong parameters,
-- wrong units,
-- wrong normalization,
-- wrong frame,
-- wrong initial condition,
-- insufficient truncation,
-- solver instability,
-- plotting mismatch.
+Always make the derivation chain explicit.
 
 ---
 
-## Step 7: Presentation Readiness
+## Step 4: Numerical Implementation Strategy
 
-When asked to summarize for presentation, produce:
+Prefer this progression:
 
-1. the physical problem,
-2. the core model,
-3. the most important derivation,
-4. the numerical method,
-5. what was successfully reproduced,
-6. what remains uncertain,
-7. what you would do next.
+### Phase 1
+Implement derived parameters and equations.
 
-Keep this presentation summary compact and interview-ready.
+### Phase 2
+Implement a steady-state solver for Eqs. (2)–(5).
+
+### Phase 3
+Reproduce Fig. 2.
+
+### Phase 4
+Implement Eq. (9) or an equivalent linewidth extraction path and reproduce Fig. 3.
+
+### Phase 5
+Add checks against analytic estimates.
+
+Do not overbuild the codebase before the main figures are working.
+
+---
+
+## Step 5: Validation Checklist
+
+For every numerical result, check:
+
+- does the threshold occur near `w ~ gamma`?
+- does collective behavior disappear above `w_max = N C gamma`?
+- does maximum power scale like `N^2`?
+- is the linewidth minimized in the expected pump window?
+- is the linewidth order consistent with `C gamma`?
+- do the chosen parameters match the paper?
+
+If something does not match, diagnose in this order:
+
+1. wrong parameter units,
+2. wrong sign convention,
+3. wrong steady-state equation,
+4. incorrect cumulant interpretation,
+5. factor-of-2 error,
+6. plotting normalization error.
+
+---
+
+## Step 6: Interview Readiness Mode
+
+When asked for an interview explanation, answer in this structure:
+
+1. What system is being proposed?
+2. Why is it different from a conventional laser?
+3. Why does the bad-cavity regime help?
+4. Why does collective emission matter?
+5. What do the main equations track physically?
+6. What are the main numerical observables?
+7. What are the headline results for power and linewidth?
+8. What assumptions and approximations should be discussed honestly?
 
 ---
 
 ## Quality Bar
 
-Good output from this skill should leave the workspace with:
+Good use of this skill should produce:
 
-- a filled `paper/analysis_template.md`,
-- a clean list of derivations,
-- a numerical plan,
-- prioritized figures,
-- explicit unknowns,
-- a path from paper equations to code.
+- a filled analysis template,
+- a clean notation map,
+- a derivation path for the central equations,
+- a working steady-state solver,
+- reproduced power and linewidth figures,
+- a concise interview-level understanding of the paper.
