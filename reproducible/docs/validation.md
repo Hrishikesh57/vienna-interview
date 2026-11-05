@@ -14,6 +14,10 @@ The local verification image identifier is `0b01ea36643b5a49f1b5008a2a7cbf300d78
 
 ## Reproducibility limits
 
-Native Docker Engine was unavailable, so the tested container engine was Podman with Dockerfile-compatible builds. Native Windows/macOS execution was not tested. The active GitHub Actions definition is at the repository root. The recorded native/container checks preceded the public commit; the live Actions result is recorded on GitHub. The pure-Python workflow's additional Python 3.12 job is a future check, not a claimed result.
+Native Docker Engine was unavailable, so the tested container engine was Podman with Dockerfile-compatible builds. Native Windows/macOS execution was not tested. The active GitHub Actions definition is at the repository root. The recorded native/container checks preceded the public commit; the live Actions result is recorded on GitHub.
 
 The base image tag and native BLAS/compiler packages can change. The Python requirements are pinned, but bitwise-identical builds across platforms are not promised. The reference data are calculations of the stated model, not experimental observations. Scientific assumptions and remaining interpretation limits are described in the model report.
+
+## GitHub Actions
+
+On 5 November 2026, the [verification workflow](https://github.com/Hrishikesh57/vienna-interview/actions/runs/42069038317) for code commit `af8b4179706ba047379224c08775571280648e09` passed on both Python 3.12 and Python 3.14. Each job installed the pinned environment and package, passed 63 tests, generated the full default demo, and uploaded its output artifact.

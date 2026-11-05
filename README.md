@@ -1,5 +1,7 @@
 # Superradiant laser: steady states and coherence decay
 
+[![Verification](https://github.com/Hrishikesh57/vienna-interview/actions/workflows/verify.yml/badge.svg)](https://github.com/Hrishikesh57/vienna-interview/actions/workflows/verify.yml)
+
 A numerical study of the resonant bad-cavity laser model in [Meiser et al., *Physical Review Letters* 102, 163601 (2009)](https://arxiv.org/abs/0901.3105), developed from a Vienna interview preparation project by **Hrishikesh Sriman-Narayan**.
 
 The code solves the closed second-order cumulant equations for equally coupled two-level atoms and one cavity mode. It calculates steady-state output power and correlations, compares the collective approximation, and evaluates slow coherence decay using the regression matrix.
