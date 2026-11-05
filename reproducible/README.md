@@ -1,6 +1,6 @@
-# Superradiant laser: steady states and coherence decay
+# Superradiant Laser Modelling
 
-A numerical study of the resonant bad-cavity laser model of [Meiser et al., PRL 102, 163601 (2009)](https://arxiv.org/abs/0901.3105), developed from a Vienna interview preparation project. Python solves the closed second-order cumulant equations, compares their collective approximation, and computes the slow regression decay mode. The repository includes the model derivation, numerical tests, example data, and commands to regenerate the figures.
+A numerical study of the resonant bad-cavity laser model of [Meiser et al., PRL 102, 163601 (2009)](https://arxiv.org/abs/0901.3105). Python solves the closed second-order cumulant equations, compares their collective approximation, and computes the slow regression decay mode. The repository includes the model derivation, numerical tests, example data, and commands to regenerate the figures.
 
 ![Computed output power](results/reference/power.png)
 
@@ -56,4 +56,4 @@ The computed decay rate is an angular-frequency HWHM for a single real pole. The
 
 This is a reproduction and implementation study, not a new laser proposal. “Exact” in the inherited solver option means exact algebraic solution within the second-order closure. Detuning, unequal coupling, atomic motion, a full quantum density matrix, and pole-residue reconstruction of the complete spectrum are not implemented. The plots are recalculated from the equations; they are not digitized agreement tests against published figures. The source paper's plots and PDF are not bundled.
 
-The cleanup preserves the model and parameters while improving root evaluation, input validation, packaging, automated checks, and data provenance. [Validation](docs/validation.md) records the tested commands. [Provenance](docs/provenance.md) distinguishes the earlier interview code from the November 2026 changes.
+The implementation preserves the reference model and parameters and includes stable root evaluation, input validation, packaging, automated checks, and data provenance. [Validation](docs/validation.md) records the tested commands. [Provenance](docs/provenance.md) records the earlier implementation and the November 2026 numerical and packaging changes.

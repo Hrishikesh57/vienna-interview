@@ -20,4 +20,4 @@ The base image tag and native BLAS/compiler packages can change. The Python requ
 
 ## GitHub Actions
 
-On 5 November 2026, the [verification workflow](https://github.com/Hrishikesh57/vienna-interview/actions/runs/42069038317) for code commit `af8b4179706ba047379224c08775571280648e09` passed on both Python 3.12 and Python 3.14. Each job installed the pinned environment and package, passed 63 tests, generated the full default demo, and uploaded its output artifact.
+On 5 November 2026, the [verification workflow](https://github.com/Hrishikesh57/superradiant-laser/actions/runs/42069038317) for code commit `af8b4179706ba047379224c08775571280648e09` passed on both Python 3.12 and Python 3.14. Each job installed the pinned environment and package, passed 63 tests, generated the full default demo, and uploaded its output artifact.

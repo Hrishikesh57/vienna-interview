@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, cite this repository and the scientific sources listed in its README."
 type: software
-title: "superradiant-laser"
+title: "Superradiant Laser Modelling"
 version: 0.1.0
 authors:
   - family-names: Sriman-Narayan
