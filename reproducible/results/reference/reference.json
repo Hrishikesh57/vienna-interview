@@ -1,0 +1,39 @@
+{
+  "model": "resonant second-order cumulant closure",
+  "parameters": {
+    "gamma": 0.01,
+    "gamma_T2": 1.0,
+    "Omega": 37.0,
+    "kappa": 940000.0,
+    "omega_a": 2696919063030079.5
+  },
+  "N": 1000000,
+  "w_s_inverse": 728.1914893617021,
+  "state": {
+    "y": 4.906453556048582,
+    "s_z": 0.501377615327504,
+    "s_s": 0.1246498161411516,
+    "n_ph": 193.12636337638037,
+    "power": 5.1631350299385574e-11
+  },
+  "spectrum": {
+    "linewidth": 0.0018308207044693528,
+    "hwhm": 0.0018308207044693528,
+    "fwhm": 0.0036616414089387056,
+    "hwhm_hz": 0.00029138416503128356,
+    "fwhm_hz": 0.0005827683300625671
+  },
+  "python": "3.14.8",
+  "versions": {
+    "numpy": "2.4.6",
+    "matplotlib": "3.10.8"
+  },
+  "source_sha256": {
+    "plotting.py": "2864ee96053478a54ea932001bd3397574e801d308ec311f9601664e03ae9922",
+    "model.py": "29e6abfbaf1e0da252eafd253a93edeab619266924eeb81fe672ce18c61f95a1",
+    "main.py": "7b530157c130fc751c9aa9df131fdb0a36c465ba609e7072037aa8cd7784eaab",
+    "solver.py": "5c76efbbb6fff665e1669d27f1a55ce78dffd33eb9c46f1f656ddda27c81a8e3",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "landscape_points_per_axis": 180
+}

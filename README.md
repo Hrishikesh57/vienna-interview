@@ -1,21 +1,47 @@
-# Vienna Interview
+# Superradiant laser: steady states and coherence decay
 
-Goal:
-Reproduce one assigned paper analytically and numerically, then prepare a presentation.
+A numerical study of the resonant bad-cavity laser model in [Meiser et al., *Physical Review Letters* 102, 163601 (2009)](https://arxiv.org/abs/0901.3105), developed from a Vienna interview preparation project by **Hrishikesh Sriman-Narayan**.
 
-## Structure
-- paper/: original paper and reading notes
-- derivations/: analytic derivations and checks
-- notebooks/: exploratory code
-- src/: clean implementation
-- tests/: validation checks
-- figures/: reproduced figures
-- presentation/: presentation outline and notes
+The code solves the closed second-order cumulant equations for equally coupled two-level atoms and one cavity mode. It calculates steady-state output power and correlations, compares the collective approximation, and evaluates slow coherence decay using the regression matrix.
 
-## Main tasks
-1. Read and summarize the paper
-2. Identify key equations
-3. Reproduce derivations
-4. Implement numerical model
-5. Reproduce figures/results
-6. Prepare presentation
+![Calculated power landscape](reproducible/results/reference/power.png)
+
+## Run the current version
+
+The [reproducible package](reproducible/README.md) is the maintained entry point. It includes a headless command-line runner, pinned dependencies, tests, derivations and reference data. No GPU is needed.
+
+```bash
+git clone https://github.com/Hrishikesh57/vienna-interview.git
+cd vienna-interview/reproducible
+python3.14 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+python -m pip install --no-deps --no-build-isolation .
+python -m pytest -q
+python -m superradiant_laser.main --output results/demo
+```
+
+The command generates power/decay landscapes, a 500-point pump scan, a one-dimensional decay cut, and JSON containing inputs, versions and source hashes. Use `--quick` for smaller landscapes. Each run requires a fresh output directory.
+
+From the repository root, the container route is:
+
+```bash
+docker build -t superradiant-laser ./reproducible
+mkdir -p results
+docker run --rm --user "$(id -u):$(id -g)" \
+  -v "$PWD/results:/output" superradiant-laser --output /output/demo
+```
+
+The volume syntax is for Linux/macOS shells; add `:Z` to the mount on SELinux systems if needed. The Dockerfile was built and run with rootless Podman; native Docker Engine was unavailable during verification.
+
+## Calculation and verification
+
+[The model report](reproducible/docs/model.md) defines the assumptions, variables and units and derives the stationary reduction. [The numerical tests](reproducible/tests/test_numerics.py) check the four original moment equations, direct complex regression eigenvalues, an independent time-dependent integration, and limiting/scaling behavior. **63 tests pass** in a fresh native virtual environment and in the container. The [validation record](reproducible/docs/validation.md) describes the environments and remaining checks.
+
+The polynomial root and slow regression eigenvalue use cancellation-resistant evaluation. Invalid inputs and growing regression modes fail explicitly. The inherited “exact” option means exact algebraic solution of the closed moment equations; it is not a full many-body master-equation simulation.
+
+The reported inverse-second decay rate is the angular-frequency HWHM for an isolated real pole. Ordinary-frequency widths in Hz require an explicit $2\pi$ conversion. [Reference JSON](reproducible/results/reference/reference.json) keeps decay rate, HWHM and FWHM in Hz separate. No digitized agreement with the source paper's figures or new laser proposal is claimed.
+
+## Repository record
+
+The maintained package is [`reproducible/src/superradiant_laser/`](reproducible/src/superradiant_laser/); [provenance](reproducible/docs/provenance.md) describes its relation to the earlier implementation. The root `paper/`, `presentation/`, `notebooks/`, `src/` and `tests/` preserve the original interview work and may contain historical interpretations superseded by the current model report. The [original README](docs/history/README-2026-04.md) is retained. Raw source-paper figures and interview presentation artifacts are not inputs to the maintained calculation.

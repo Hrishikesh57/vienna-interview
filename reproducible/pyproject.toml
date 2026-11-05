@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools==80.10.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "superradiant-laser"
+version = "0.1.0"
+description = "Resonant cumulant model of a superradiant laser"
+requires-python = ">=3.12"
+dependencies = ["numpy==2.4.6", "scipy==1.16.2", "matplotlib==3.10.8"]
+
+[project.optional-dependencies]
+test = ["pytest==9.0.3"]
+
+[project.scripts]
+superradiant-laser = "superradiant_laser.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
