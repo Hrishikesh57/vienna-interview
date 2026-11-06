@@ -36,6 +36,12 @@ docker run --rm --user "$(id -u):$(id -g)" \
 
 The volume syntax is for Linux/macOS shells; add `:Z` to the mount on SELinux systems if needed. The Dockerfile was built and run with rootless Podman; native Docker Engine was unavailable during verification.
 
+## Source paper
+
+D. Meiser, J. Ye, D. R. Carlson and M. J. Holland, **“Prospects for a mHz-linewidth laser,”** *Physical Review Letters* **102**, 163601 (2009). [Published paper](https://doi.org/10.1103/PhysRevLett.102.163601) · [Open preprint, revised version](https://arxiv.org/abs/0901.3105v2).
+
+The maintained calculation follows the paper’s resonant second-order moment equations, Eqs. (2)–(5), and compares the collective approximation in Eq. (6). The [model report](reproducible/docs/model.md) records the equations, assumptions and rate conventions. The package, numerical checks and generated scans are the software work presented here; the physical model comes from the cited paper.
+
 ## Calculation and verification
 
 [The model report](reproducible/docs/model.md) defines the assumptions, variables and units and derives the stationary reduction. [The numerical tests](reproducible/tests/test_numerics.py) check the four original moment equations, direct complex regression eigenvalues, an independent time-dependent integration, and limiting/scaling behavior. **63 tests pass** in a fresh native virtual environment and in the container. The [validation record](reproducible/docs/validation.md) describes the environments and remaining checks.
